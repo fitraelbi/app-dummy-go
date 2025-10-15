@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-dummy-go
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: app-dummy-go
+  template:
+    metadata:
+      labels:
+        app: app-dummy-go
+    spec:
+      containers:
+        - name: app-dummy-go
+          image: fitrakz/app-dummy-go:latest
+          ports:
+            - containerPort: 3000
+          env:
+            - name: RESPONSE
+              value: "Hello World from ENV!"
+            - name: PORT
+              value: "3000"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: app-dummy-go
+spec:
+  selector:
+    app: app-dummy-go
+  ports:
+    - port: 80
+      targetPort: 3000
+  type: ClusterIP
